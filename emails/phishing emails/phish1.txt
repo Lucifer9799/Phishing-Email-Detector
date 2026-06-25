@@ -1,0 +1,14 @@
+Subject: Urgent Account Verification
+
+Dear Customer,
+
+Your account has been suspended due to unusual activity.
+
+Please verify your account immediately by clicking the link below:
+
+https://paypal-security-update.com
+
+Failure to verify within 24 hours will result in permanent suspension.
+
+Thank you,
+PayPal Security Team
