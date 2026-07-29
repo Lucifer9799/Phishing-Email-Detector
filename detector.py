@@ -1,50 +1,77 @@
-
-
 import re
-print('Welcome to Phishing detector')
-email = input("whats the suspicious email:" ,)
-def read_email(path):
- with open(path, "r") as file:
-  email = file.read()
 
- return email
-
-def detect_words(email):
- suspicious_words =["urgent","verify","suspended","suspension"]
- score = 0
- print("something found")
- for words in suspicious_words: 
-  if words in email.lower():
-    print ('found:', words)
-    score  = score + 1
-    
-  else:
-    print('no suspicious words found')
+def detect_words(text):
+    suspicious_words = ["urgent", "verify", "suspended", "suspension"]
     score = 0
-def extract_urls(email):
- score = 0
- links = re.findall(r'https?://\S+', email)
- print(links)
- for link in links:
-    print("Found URL:", link)
- sevrity = 0
- suspicious_symbl =['-','@','%']
- for symbl in suspicious_symbl:
-  if symbl in email.lower():
-    print('suspicious symbol', symbl)
-    sevrity = sevrity + 1
+    found_words = []
     
- else:
-    print('clean email')
+    for word in suspicious_words: 
+        count = text.lower().count(word)
 
- risk = int(sevrity) + int(score)
- if risk > 4:
-   print('Risk High')
- elif risk > 3:
-   print('Medium risk')
- else:
-   print('low risk')
+if count > 0:
+    print(f"Found: {word} ({count} occurrences)")
 
-extract_urls(email)
-read_email(email)
-  
+    score += 1 + (count - 1) * 0.5
+    
+        if count > 0:
+            found_words.append(word)
+
+            print(f"Found: {word} ({count} occurrence(s))")
+
+            keyword_score = min(1 + (count - 1) * 0.5, 3)
+
+            score += keyword_score
+
+    if found_words:
+        print(f"Suspicious words found: {', '.join(found_words)}")
+    else:
+        print("No suspicious words found.")
+        
+    return score
+
+def extract_urls(text):
+    links = re.findall(r'https?://\S+', text)
+    if links:
+        print("Found URLs:", links)
+    else:
+        print("No Suspicious URLs found.")
+    
+    # Return 1 point per URL found (or adjust scoring as needed)
+    return len(links)
+
+def check_symbols(text):
+    # Reduced overly broad symbols like '-'
+    suspicious_symbols = ['%']
+    severity = 0
+    
+    for symbol in suspicious_symbols:
+        if symbol in text:
+            print(f"Suspicious symbol found: '{symbol}'")
+            severity += 1
+            
+    return severity
+
+
+# --- MAIN EXECUTION ---
+print('Welcome to Phishing Detector')
+email = input("Enter the suspicious email text: ")
+
+# 1. Run detectors and gather scores
+word_score = detect_words(email)
+url_score = extract_urls(email)
+symbol_score = check_symbols(email)
+
+# 2. Calculate total risk
+total_risk = word_score + url_score + symbol_score
+
+print(f"\nTotal Risk Score: {total_risk}")
+
+# 3. Output overall assessment
+if total_risk >= 4:
+    print('Risk Level: High')
+elif total_risk >= 2:
+    print('Risk Level: Medium')
+elif total_risk >= 1:
+    print('Risk Level: Low')
+else:
+    print("No risk ")
