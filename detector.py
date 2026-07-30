@@ -8,25 +8,18 @@ def detect_words(text):
     for word in suspicious_words: 
         count = text.lower().count(word)
 
-if count > 0:
-    print(f"Found: {word} ({count} occurrences)")
-
-    score += 1 + (count - 1) * 0.5
-    
         if count > 0:
             found_words.append(word)
-
             print(f"Found: {word} ({count} occurrence(s))")
 
             keyword_score = min(1 + (count - 1) * 0.5, 3)
-
             score += keyword_score
 
     if found_words:
         print(f"Suspicious words found: {', '.join(found_words)}")
     else:
         print("No suspicious words found.")
-        
+
     return score
 
 def extract_urls(text):
